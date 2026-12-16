@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Travel Mind | Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12263A;--mute:#5A6E7C;--line:#D9E3E8;--sun:#F2A33A}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 'DM Sans',sans-serif;color:var(--ink);background:#0B1F33;overflow:hidden}
+.bg{position:fixed;inset:0}.bg div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s;animation:kb 20s ease-in-out infinite alternate}.bg div.on{opacity:1}@keyframes kb{to{transform:scale(1.12)}}
+.shade{position:fixed;inset:0;background:linear-gradient(120deg,rgba(11,31,51,.85),rgba(20,80,122,.45),rgba(242,166,90,.35))}
+.fl{position:fixed;font-size:30px;animation:up linear infinite;opacity:.8}@keyframes up{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-15vh) rotate(25deg)}}
+.wrap{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;max-width:1050px;width:92%}
+.brand{color:#fff}.brand h1{font:800 clamp(38px,6vw,68px)/1.05 'Bricolage Grotesque';margin:0}.brand p{opacity:.9;max-width:42ch}.pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);border-radius:99px;padding:6px 14px;margin:4px 6px 0 0;font-size:14px}
+.card{background:rgba(255,255,255,.96);border-radius:24px;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:pp .6s cubic-bezier(.2,1.2,.4,1)}@keyframes pp{from{transform:translateY(30px);opacity:0}}
+.tabs{display:flex;background:#EEF3F6;border-radius:12px;padding:4px;margin-bottom:18px}.tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font:700 15px 'DM Sans';cursor:pointer;color:var(--mute)}.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:12px 0 4px}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit}input:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.go{width:100%;margin-top:20px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--sun),#ff7a59);color:#fff;font:800 18px 'Bricolage Grotesque';cursor:pointer}.go:disabled{opacity:.6}.err{color:#D9482B;font-weight:700;margin-top:12px;min-height:22px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}.brand p,.pills{display:none}}@media(prefers-reduced-motion:reduce){.bg div,.fl{animation:none}}
+</style></head><body>
+<div class="bg" id="bg"></div><div class="shade"></div><div id="fl"></div>
+<div class="wrap"><div class="brand"><h1>Travel Mind</h1><p>Your AI travel companion. Three agents plan, price and verify every trip, and save it to your account.</p>
+<div class="pills"><span class="pill">🧠 Multi-agent planner</span><span class="pill">🌦 Live weather</span><span class="pill">💰 Trip wallet</span><span class="pill">🧳 Saved trips</span></div></div>
+<form class="card" id="f" novalidate><div class="tabs"><button type="button" id="tl" class="on">Log in</button><button type="button" id="tr">Create account</button></div>
+<div id="nm" style="display:none"><label for="n">Your name</label><input id="n" autocomplete="name"></div>
+<label for="e">Email (use your real email)</label><input id="e" type="email" required autocomplete="email"><div id="pw"><label for="p" id="pl">Password (min 6 characters)</label><input id="p" type="password" minlength="6" required autocomplete="current-password"></div><div id="ot" style="display:none"><label for="oc">6-digit code from your email</label><input id="oc" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+<button class="go" id="go">Log in</button><div class="err" id="err" role="alert"></div><div id="fgw" style="margin-top:10px;text-align:center"><a href="#" id="fg" style="color:#0F7C86;font-weight:700;font-size:14px">Forgot password?</a></div><div id="bkw" style="margin-top:10px;text-align:center;display:none"><a href="#" id="bk" style="color:#0F7C86;font-weight:700;font-size:14px">Back to log in</a></div></form></div>
+<script>
+const $=i=>document.getElementById(i);if(localStorage.tm_token)location.href='/app';let reg=false;
+function mode(r){reg=r;otp=false;fg=0;document.querySelector('.tabs').style.display='flex';$('fgw').style.display=r?'none':'block';$('bkw').style.display='none';$('pl').textContent='Password (min 6 characters)';$('ot').style.display='none';$('pw').style.display='block';$('err').style.color='';$('tl').classList.toggle('on',!r);$('tr').classList.toggle('on',r);$('nm').style.display=r?'block':'none';$('go').textContent=r?'Create my account':'Log in';$('err').textContent=''}
+$('tl').onclick=()=>mode(false);$('tr').onclick=()=>mode(true);
+let otp=false,fg=0;
+const say=(t,good)=>{$('err').style.color=good?'#137A4B':'';$('err').textContent=t};
+$('fg').onclick=e=>{e.preventDefault();fg=1;reg=false;$('nm').style.display='none';$('pw').style.display='none';$('ot').style.display='none';document.querySelector('.tabs').style.display='none';$('fgw').style.display='none';$('bkw').style.display='block';$('go').textContent='Send reset code';say('Enter your registered email. We will email you a 6-digit code.',true)};
+$('bk').onclick=e=>{e.preventDefault();mode(false);say('')};
+$('f').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;say('');
+ try{let url,body;
+  if(fg===1){url='/api/forgot';body={email:$('e').value}}else if(fg===2){url='/api/reset';body={email:$('e').value,code:$('oc').value,password:$('p').value}}
+  else if(otp){url='/api/verify';body={email:$('e').value,code:$('oc').value}}else{url=reg?'/api/register':'/api/login';body={name:$('n').value,email:$('e').value,password:$('p').value}}
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),j=await r.json();
+  if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:'Please enter a valid email and a password of 6+ characters.');
+  if(fg===1){fg=2;$('ot').style.display='block';$('pw').style.display='block';$('pl').textContent='New password (min 6 characters)';$('p').value='';$('go').textContent='Set new password';say('If this email is registered, a 6-digit code was sent. Enter it and choose a new password.',true);return}
+  if(fg===2){const em=$('e').value;mode(false);$('p').value='';$('e').value=em;say('Password updated. Please log in with your new password.',true);return}
+  if(j.otp){otp=true;$('ot').style.display='block';$('nm').style.display='none';$('pw').style.display='none';$('go').textContent='Verify & continue';say('We emailed a 6-digit code to '+$('e').value+'. Enter it below.',true);$('oc').focus();return}
+  localStorage.tm_token=j.token;localStorage.tm_name=j.name;location.href='/app'}catch(x){say(x.message)}finally{$('go').disabled=false}};
+$('fl').innerHTML=['✈️','🌴','🚆','⛰️','🧳','🏰','🚌'].map((e,i)=>`<span class="fl" style="left:${8+i*13}%;animation-duration:${16+i*3}s;animation-delay:-${i*4}s">${e}</span>`).join('');
+(async()=>{const Q=['Mysore Palace','Hawa Mahal Jaipur','Baga Beach Goa','Solang Valley Manali','Munnar tea plantations'];
+ const u=(await Promise.all(Q.map(q=>fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=1&gsrsearch='+encodeURIComponent(q)+'&prop=pageimages&piprop=thumbnail&pithumbsize=1400&format=json&origin=*').then(r=>r.json()).then(d=>Object.values(d.query.pages)[0].thumbnail.source).catch(()=>null)))).filter(Boolean);
+ if(!u.length)return;$('bg').innerHTML=u.map(x=>`<div style="background-image:url('${x}')"></div>`).join('');const el=[...$('bg').children];let n=0;el[0].classList.add('on');setInterval(()=>{el[n].classList.remove('on');n=(n+1)%el.length;el[n].classList.add('on')},6000)})();
+</script></body></html>
