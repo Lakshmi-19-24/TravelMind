@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared trip | Travel Mind</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#12263A;--mute:#5A6E7C;--line:#D9E3E8}*{box-sizing:border-box}body{margin:0;font:16px/1.55 'DM Sans',sans-serif;color:var(--ink);background:#EEF3F6}
+.ban{background:linear-gradient(120deg,#0B1F33,#14507A,#F2A65A);color:#fff;padding:50px 5vw 70px}.ban h1{font:800 clamp(32px,5vw,56px)/1.1 'Bricolage Grotesque';margin:0}.ban p{opacity:.9}
+.w{max-width:900px;margin:-36px auto 40px;padding:0 5vw}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:14px}.card h3{margin:0 0 8px}.it{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0}.it p{margin:0;color:var(--mute);font-size:14px}
+.go{display:inline-block;background:linear-gradient(90deg,#F2A33A,#ff7a59);color:#fff;font-weight:700;padding:12px 26px;border-radius:12px;text-decoration:none}.m{color:var(--mute);font-size:14px}</style></head><body>
+<div class="ban"><p id="by"></p><h1 id="t">Loading...</h1><p id="s"></p></div><div class="w" id="w"></div>
+<script>const f=n=>'Rs.'+Math.round(n).toLocaleString('en-IN');
+fetch('/api/shared/'+location.pathname.split('/').pop()).then(r=>r.ok?r.json():Promise.reject()).then(({result:j,req:q,owner})=>{
+$('by').textContent=owner+' shared a trip with you';$('t').textContent=j.origin+' to '+j.destination;$('s').textContent=j.days.length+' days | '+q.travellers+' traveller(s) | '+j.mode+' + '+j.tier+' stay | '+f(j.total);
+$('w').innerHTML=j.days.map(d=>`<div class="card"><h3>Day ${d.day} <span class="m">${d.date||''}</span></h3>${d.items.map(i=>`<div class="it"><div><b>${i.name}</b><p>${i.about}</p></div><b>${i.cost?f(i.cost)+' pp':'Free'}</b></div>`).join('')||'<p class="m">Flexible day</p>'}${d.eat&&d.eat.length?`<p class="m">Eat: ${d.eat.join(' | ')}</p>`:''}</div>`).join('')+`<div class="card"><h3>Cost breakdown</h3>${Object.entries(j.breakdown).map(([k,v])=>`<div class="it"><span>${k}</span><b>${f(v)}</b></div>`).join('')}</div><p style="text-align:center"><a class="go" href="/">Plan your own trip with Travel Mind</a></p>`}).catch(()=>{$('t').textContent='This link is not valid';$('s').textContent='Ask the sender for a new link.'});
+function $(i){return document.getElementById(i)}</script></body></html>
